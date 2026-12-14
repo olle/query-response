@@ -69,8 +69,8 @@ Query/Response inverts the responsibility.
 
 The asker states a need, chooses how long to wait, and decides what to do when
 nothing arrives. The responder decides whether to answer, when, and how. Neither
-owns the other. The address between them is the only coordination point they
-share.
+owns the other. Two addresses — where queries are published, and where the asker
+has asked for answers — are the only coordination points they share.
 
 There is no acknowledgment. No guaranteed delivery. No promise of an answer.
 These are not gaps waiting to be patched; they are the design. They move the
@@ -83,11 +83,16 @@ Query/Response is not a framework, a library, or a product. It is a way of
 thinking about how parts of a system exchange information.
 
 The pattern names the roles (publisher, consumer), the messages (query,
-response), and the address that keeps them apart. The asker acts as a query
+response), and the addresses that keep them apart. The asker acts as a query
 publisher and response consumer; the responder acts as a query consumer and
 response publisher. How those are carried — a broker, a log, a queue, something
 else entirely — is an implementation decision. It belongs to the implementation,
 not to the pattern.
+
+Who decides what a query *means* is a different question, and the pattern leaves
+it to the contexts involved. Agreeing on the language — whose terms a query is
+written in, and who bears the cost of translation — is a matter of context
+mapping. It is taken up in [The seam](the-seam.md).
 
 ## It starts with a question
 
@@ -117,10 +122,17 @@ An address is a contract, and every contract has an owner. *Team Topologies*
 asks us to draw boundaries around the capabilities a team can genuinely own,
 including the cognitive load of owning them.
 
-When a team owns a response capability, it owns an address and the shape of the
-answers sent there. Other teams may ask; nobody is forced to depend on a
-particular server staying up. Platform teams can offer response capabilities as
-a service, with observable levels of service rather than promises.
+When a team owns a response capability, it owns the address where queries for
+that capability are published, and it owns the meaning and shape of the answers
+it sends. The asker names the address where it wants to receive them. Other teams
+may ask; nobody is forced to depend on a particular server staying up. Platform
+teams can offer response capabilities as a service, with observable levels of
+service rather than promises.
+
+Where these capabilities meet, someone has to own the language of the questions
+too. That negotiation — who conforms to whom, and where the work of translation
+happens — is a context-mapping decision. [The seam](the-seam.md) lays out the
+modes it can take, and what each asks of an organization.
 
 ## Why it matters
 
