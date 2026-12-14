@@ -70,11 +70,13 @@ cost.
 The responder owns the language. It publishes the shape of the queries it accepts
 and the answers it returns, and every asker writes in those terms.
 
-This is the **Open Host Service with a Published Language**. The responder owns an
-address and a language, and anyone who can speak the language may ask. The cost
-of translation is paid once, by the responder, when it publishes; after that it is
-amortized across every asker. But each asker adopts the responder's terms, and
-with them the responder's model of the world.
+This is the **Open Host Service with a Published Language**. The responder owns a
+published language and the capability behind it, and anyone who can speak the
+language may ask. The address where queries are published is the coordination
+point for that contract, not the capability itself. The cost of translation is
+paid once, by the responder, when it publishes; after that it is amortized
+across every asker. But each asker adopts the responder's terms, and with them
+the responder's model of the world.
 
 It is the most open mode, and the one that scales best. It is also the one that
 most rewards generosity: a published language that is genuinely open, well
@@ -165,7 +167,7 @@ Asker conforms:
    Asker ───────────────────────────────────────────▶ Responder
          ◀───────────────────────────────────────────
               response (published shape)
-   The responder owns the address and the language.
+   The responder owns the capability and the published language.
 ```
 
 Responder conforms:
@@ -211,11 +213,13 @@ least and to let it move when it should.
 
 Efficiency comes from a few habits.
 
-**Let the seam localize the cost.** In a world of direct calls, every integration
-is a negotiation and the number of contracts grows with the square of the
-participants. A shared question catalog brings that down to roughly one per
-question. An Open Host Service brings it down further, to one per capability.
-Each move trades local adaptation for a small amount of shared ownership.
+**Let the seam localize the cost.** In a world of direct point-to-point
+integrations, every relationship can become its own negotiation. As a simple
+illustration, that can grow quickly as participants multiply, while a shared
+question catalog or a published language can reduce the number of distinct
+agreements teams need to maintain. The actual numbers depend on the
+architecture, but the direction matters: each move trades local adaptation for a
+small amount of shared ownership.
 
 **Publish where repetition justifies it.** A question asked in one place is a
 query. A question asked in three places is a candidate for a catalog or a
@@ -237,9 +241,11 @@ can travel from responder-conforms to a shared catalog to a published language
 without anyone rewriting an integration. The work is in the language and the
 ownership, not in the wiring.
 
-Contract count is a useful measure of progress. Direct calls give you N×N. A
-shared catalog brings it to N. A published language brings it to one per
-capability. The drop is the architecture becoming looser, one seam at a time.
+Contract count can be a useful illustration of progress. In some architectures,
+direct point-to-point integrations approach an N×N pattern. A shared catalog can
+bring that closer to N, and a published language can bring it closer to one per
+capability. The actual shape depends on the architecture, but the direction is
+the same: fewer bespoke agreements, and looser coupling, one seam at a time.
 
 ## Generative organizations
 

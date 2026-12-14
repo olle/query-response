@@ -37,17 +37,24 @@ for something must also determine who a software system communicates with.
 **When software depends on knowing who provides information, every
 organizational change risks becoming an architectural change.**
 
-## The cost of a synchronous call
+## The cost of direct dependencies
 
-When one service calls another, it inherits the other's availability. When that
-service calls a third, the first inherits the whole chain. Latency adds up.
-Deployments can become entangled. A change in one place can require a
-coordinated change somewhere else.
+A direct integration establishes a relationship between two specific
+participants. The consumer must know where to go, what to expect, and often how
+the provider behaves. The provider, in turn, becomes part of the consumer's
+operational and architectural assumptions.
 
-A call is a decision made on behalf of the future. It says that two things must
-be reachable at the same moment, with a contract neither side can change alone.
-That is fine while little changes. It stops being fine when change is the
-normal state of a system.
+As systems grow, these relationships multiply. Changes in ownership,
+availability, priorities or capabilities ripple across integration boundaries.
+Even when the technical contract remains unchanged, the organizational agreement
+behind it may not.
+
+Asynchronous messaging can help separate the lifecycles of communicating
+systems, but it does not, by itself, remove their dependencies. A message sent
+to a specific provider is still a dependency on that provider.
+
+The deeper question is not whether communication is synchronous or asynchronous.
+It is whether a system needs to know who provides the information it requires.
 
 ## A different way
 
@@ -118,16 +125,18 @@ query that nobody answers is a finding, not a failure.
 
 ## Who answers
 
-An address is a contract, and every contract has an owner. *Team Topologies*
-asks us to draw boundaries around the capabilities a team can genuinely own,
-including the cognitive load of owning them.
+A response capability needs a clear owner. *Team Topologies* asks us to draw
+boundaries around the capabilities a team can genuinely own, including the
+cognitive load of owning them.
 
-When a team owns a response capability, it owns the address where queries for
-that capability are published, and it owns the meaning and shape of the answers
-it sends. The asker names the address where it wants to receive them. Other teams
-may ask; nobody is forced to depend on a particular server staying up. Platform
-teams can offer response capabilities as a service, with observable levels of
-service rather than promises.
+When a team owns a response capability, it owns the meaning and shape of the
+queries it accepts and the answers it returns. It publishes that contract so
+others can rely on it. The addresses used to publish queries and receive
+responses are implementation-level coordination points that make the contract
+usable, not the ownership boundary itself. Other teams may ask; nobody is forced
+to depend on a particular responder being available. Platform teams can offer
+response capabilities as a service, with observable levels of service rather
+than promises.
 
 Where these capabilities meet, someone has to own the language of the questions
 too. That negotiation — who conforms to whom, and where the work of translation
@@ -136,14 +145,15 @@ modes it can take, and what each asks of an organization.
 
 ## Why it matters
 
-The research behind *Accelerate* found that loosely coupled architecture is a
-strong predictor of continuous delivery performance: teams that can deploy
-independently, without coordinating with others, ship faster and recover from
-failure sooner.
+The research behind *Accelerate* found that loosely coupled architecture and
+team autonomy are strong predictors of continuous delivery performance: teams
+that can deploy independently, without coordinating with others, tend to ship
+faster and recover from failure sooner.
 
-Query/Response is a concrete, teachable way to build that kind of coupling into
-a system from the beginning — not as an afterthought, but as the default shape
-of every integration.
+Query/Response offers one concrete way to design for that kind of loose
+coupling by expressing needs without binding askers to specific providers. The
+research supports the value of that architectural direction; it does not, by
+itself, establish that Query/Response produces those outcomes.
 
 ## What it asks of you
 
